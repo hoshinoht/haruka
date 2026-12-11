@@ -242,4 +242,21 @@
     <string name="chapter_cache_limit">Chapter cache limit</string>
     <string name="chapter_cache_limit_summary">Pages read online are kept for a day. Removes the oldest when the cache grows past this size</string>
     <string name="chapter_cache_limit_none">No limit</string>
+    <string name="repair_duplicates">Review duplicate entries</string>
+    <string name="repair_matching">Chapter matches (%1$d)</string>
+    <string name="repair_other">Other matches (%1$d)</string>
+    <string name="repair_matching_summary">These pairs share a source, title, and chapter links. Choose the copy to keep in each pair.</string>
+    <string name="repair_other_summary">Open each copy to compare sources or editions. These matches need individual review.</string>
+    <string name="repair_cross_source">Matches across sources</string>
+    <string name="repair_select_suggested">Select suggested copies</string>
+    <string name="repair_clear_selection">Clear selection</string>
+    <string name="repair_copy_details">%1$d of %2$d read · %3$d downloads</string>
+    <string name="repair_review_selection">Review %1$d removals</string>
+    <string name="repair_confirmation">Save a library backup, then merge the selected pairs and remove the extra favorites. Downloads stay on the device. Drive sync uses its usual removal review.</string>
+    <string name="repair_backup_apply">Back up and apply</string>
+    <string name="repair_working">Checking library entries…</string>
+    <string name="repair_result">%1$d removed from the library · %2$d skipped for review</string>
+    <string name="repair_failed">Cleanup could not finish. Scan again to see which pairs remain.</string>
+    <string name="repair_scan_again">Scan again</string>
+    <string name="repair_sync_first">Sync once after signing in or restoring a backup, then reopen duplicate review.</string>
 </resources>

@@ -279,6 +279,17 @@ class SyncManager(
         SyncScheduler.syncNow(workManager, SyncReason.MANUAL)
     }
 
+    internal fun canRepairLibrary(): Boolean {
+        if (status.account.get().isEmpty()) return true
+        val syncedAt = status.status().lastSyncedAtMillis ?: return false
+        return !status.uploadUnderNewEpoch && syncedAt > (restoreMarker.lastRestoreAtMillis() ?: 0L)
+    }
+
+    internal suspend fun <T> withLibraryRepairLock(action: suspend () -> T): T = mutex.withLock {
+        check(canRepairLibrary())
+        action()
+    }
+
     override fun uploadThisLibrary() {
         status.uploadUnderNewEpoch = true
         syncNow()

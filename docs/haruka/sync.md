@@ -39,6 +39,14 @@ Each device remembers the library as it was at its last sync and compares both s
 - After you restore a backup, the next sync combines the restored library with your other devices instead of treating anything as deleted.
 - If the Drive copy was wiped, Haruka combines instead of deleting. If it looks older than this device's last sync, Haruka stops and asks before writing; **Upload this library** starts a fresh copy from this device.
 
+## Review duplicate entries
+
+Open **Review duplicate entries** in Google Drive settings. Haruka can merge a pair when both favorites share a source, title, and a nonempty set of chapter links. Choose which copy to keep or select the suggested copies. Suggestions favor downloads, then read chapters. **Other matches** shows titles that need individual comparison, including copies from different sources.
+
+Save a backup to apply the selected repairs. Haruka merges categories and matching chapter progress, bookmarks and history, then removes the extra favorites. The underlying rows and download files stay on the device. A pair with conflicting notes, tracking details, a custom cover on the copy being removed, or a different per-series chapter grouping override stays in the library for review.
+
+If you use Drive sync, sync after restoring a backup before starting cleanup. The normal removal confirmation still applies when the cleanup reaches Drive. A device that combines libraries after losing its sync history can bring back old favorites.
+
 ## When it syncs
 
 - About 45 seconds after you finish a chapter, when you open Haruka, and when you leave it after reading.

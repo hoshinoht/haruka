@@ -18,6 +18,7 @@ Unreleased.
 
 ### Data and storage
 - Settings › Data and storage › Chapter cache limit caps the space pages read online may take (No limit, 250 MB, 500 MB, 1 GB or 2 GB). Mihon keeps those pages for a day with no size limit; with a limit set, the oldest go first. Default: No limit.
+- Google Drive settings can scan the library for duplicate favorites. Review which copy to keep, then save a backup and merge pairs with matching chapter links. Matches across sources are listed for individual review.
 
 ### Tooling
 - `scripts/haruka/perf/reader.sh` measures the reader on a device (long-strip scroll jank, time to first page with the high quality renderer); the baseline is in `docs/haruka/perf-reader-baseline.md`.

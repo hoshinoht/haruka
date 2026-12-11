@@ -197,6 +197,12 @@ data object SyncSettingsScreen : NavKey {
                 }
 
                 item(key = "sync-header") { GroupHeader(stringResource(HR.strings.sync_title)) }
+                item(key = "duplicate-review") {
+                    TextPreferenceWidget(
+                        title = stringResource(HR.strings.repair_duplicates),
+                        onPreferenceClick = { navigator.push(haruka.sync.repair.DuplicateReviewScreen) },
+                    )
+                }
                 item(key = "status") {
                     SyncStatus(
                         state = state,
