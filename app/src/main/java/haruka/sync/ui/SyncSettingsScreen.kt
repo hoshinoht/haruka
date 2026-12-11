@@ -53,8 +53,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
+import androidx.navigation3.runtime.NavKey
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.ContributesTo
@@ -66,14 +65,15 @@ import eu.kanade.presentation.more.settings.widget.PreferenceGroupHeader
 import eu.kanade.presentation.more.settings.widget.PrefsHorizontalPadding
 import eu.kanade.presentation.more.settings.widget.SwitchPreferenceWidget
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
-import eu.kanade.presentation.util.Screen
 import eu.kanade.presentation.util.relativeTimeSpanString
 import haruka.i18n.HR
 import haruka.sync.SyncManager
 import haruka.sync.remote.SyncError
 import haruka.sync.store.RemovalOrigin
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.serialization.Serializable
 import mihon.app.di.appGraph
+import mihon.core.navigation.LocalNavigator
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Error
 import mihon.icons.materialsymbols.roundedfilled.Visibility
@@ -101,7 +101,7 @@ interface SyncUiGraph {
 /** Settings > Data and storage group that opens [SyncSettingsScreen], with the sync status as its subtitle. */
 @Composable
 fun syncSettingsPreference(): Preference.PreferenceGroup {
-    val navigator = LocalNavigator.currentOrThrow
+    val navigator = LocalNavigator.current
     val context = LocalContext.current
     val model = remember { (context.appGraph as SyncUiGraph).syncSettingsModel }
     val state by model.state.collectAsStateWithLifecycle()
@@ -111,7 +111,7 @@ fun syncSettingsPreference(): Preference.PreferenceGroup {
             Preference.PreferenceItem.TextPreference(
                 title = stringResource(HR.strings.sync_google_drive),
                 subtitle = entrySummary(state),
-                onClick = { navigator.push(SyncSettingsScreen()) },
+                onClick = { navigator.push(SyncSettingsScreen) },
             ),
         ),
     )
@@ -133,11 +133,12 @@ private fun SyncSettingsState.needsAttention(): Boolean = pendingRemovals.isNotE
  * Google Drive sync: account, the master switch with Sync now and the last result, held mass removals, the
  * automatic schedule and its restrictions, and end-to-end encryption.
  */
-class SyncSettingsScreen : Screen() {
+@Serializable
+data object SyncSettingsScreen : NavKey {
 
     @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
+    fun Content() {
+        val navigator = LocalNavigator.current
         val viewModel = metroViewModel<SyncSettingsViewModel>()
         val state by viewModel.state.collectAsStateWithLifecycle()
         val ui by viewModel.ui.collectAsStateWithLifecycle()

@@ -27,16 +27,16 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
+import androidx.navigation3.runtime.NavKey
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.presentation.more.settings.widget.PreferenceGroupHeader
 import eu.kanade.presentation.more.settings.widget.PrefsHorizontalPadding
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
-import eu.kanade.presentation.util.Screen
 import haruka.i18n.HR
+import kotlinx.serialization.Serializable
+import mihon.core.navigation.LocalNavigator
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Delete
 import mihon.icons.materialsymbols.rounded.KeyboardArrowDown
@@ -51,20 +51,21 @@ import tachiyomi.presentation.core.util.secondaryItemAlpha
 /** Settings > Data and storage > Storage usage item opening [StorageManagerScreen]. */
 @Composable
 fun downloadsStoragePreference(): Preference.PreferenceItem.TextPreference {
-    val navigator = LocalNavigator.currentOrThrow
+    val navigator = LocalNavigator.current
     return Preference.PreferenceItem.TextPreference(
         title = stringResource(HR.strings.storage_title),
         subtitle = stringResource(HR.strings.storage_entry_summary),
-        onClick = { navigator.push(StorageManagerScreen()) },
+        onClick = { navigator.push(StorageManagerScreen) },
     )
 }
 
 /** What the downloads take, by source and series, with cleanups that delete through the download manager. */
-class StorageManagerScreen : Screen() {
+@Serializable
+data object StorageManagerScreen : NavKey {
 
     @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
+    fun Content() {
+        val navigator = LocalNavigator.current
         val viewModel = metroViewModel<StorageManagerViewModel>()
         val state by viewModel.state.collectAsStateWithLifecycle()
         var dialog by remember { mutableStateOf<Dialog?>(null) }

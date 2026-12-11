@@ -63,7 +63,7 @@ class FetchOnAdd(
     }
 
     private suspend fun fetch(manga: Manga) {
-        val update = updateMangaFromRemote(manga, fetchDetails = true, fetchChapters = true).getOrElse {
+        val update = updateMangaFromRemote(manga, updateDetails = true, updateChapters = true).getOrElse {
             withContext(Dispatchers.Main) {
                 context.toast(context.stringResource(HR.strings.fetch_on_add_failed, manga.title))
             }

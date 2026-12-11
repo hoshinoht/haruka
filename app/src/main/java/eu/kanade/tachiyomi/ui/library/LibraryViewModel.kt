@@ -495,7 +495,9 @@ class LibraryViewModel(
 
     suspend fun getNextUnreadChapter(manga: Manga): Chapter? {
         val chapters = getChaptersByMangaId.await(manga.id, applyScanlatorFilter = true)
-        return withContext(Dispatchers.Default) { chapters.getNextUnread(manga, downloadManager) }
+        return withContext(Dispatchers.Default) {
+            chapters.getNextUnread(manga, preferences.downloadedOnly.get(), downloadManager)
+        }
     }
 
     /**
@@ -550,7 +552,7 @@ class LibraryViewModel(
         val selection = selectedManga
         appScope.launch {
             selection.forEach { manga ->
-                setReadStatus.await(
+                val _ = setReadStatus.await(
                     manga = manga,
                     read = read,
                 )

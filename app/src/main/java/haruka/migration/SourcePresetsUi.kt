@@ -34,7 +34,7 @@ import eu.kanade.presentation.components.AdaptiveSheet
 import eu.kanade.presentation.components.AppBar
 import haruka.di.harukaGraph
 import haruka.i18n.HR
-import mihon.feature.migration.config.MigrationConfigScreen.MigrationSource
+import mihon.feature.migration.config.MigrationSource
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Delete
 import mihon.icons.materialsymbols.rounded.Edit

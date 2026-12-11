@@ -9,8 +9,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
@@ -19,15 +17,15 @@ import eu.kanade.domain.track.interactor.AddTracks
 import eu.kanade.presentation.browse.components.RemoveMangaDialog
 import eu.kanade.presentation.category.components.ChangeCategoryDialog
 import eu.kanade.presentation.manga.DuplicateMangaDialog
-import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.data.cache.CoverCache
-import eu.kanade.tachiyomi.ui.category.CategoryScreen
-import eu.kanade.tachiyomi.ui.manga.MangaScreen
 import eu.kanade.tachiyomi.util.removeCovers
 import haruka.di.harukaGraph
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import mihon.core.metro.AppCoroutineScope
+import mihon.core.navigation.CategoryRoute
+import mihon.core.navigation.LocalNavigator
+import mihon.core.navigation.MangaRoute
 import mihon.feature.migration.dialog.MigrateMangaDialog
 import tachiyomi.core.common.preference.CheckboxState
 import tachiyomi.core.common.preference.mapAsCheckboxState
@@ -132,10 +130,10 @@ class LibraryToggleHandle internal constructor(
 )
 
 @Composable
-fun rememberLibraryToggle(screen: Screen): LibraryToggleHandle {
+fun rememberLibraryToggle(): LibraryToggleHandle {
     val context = LocalContext.current
     val toggle = remember { context.harukaGraph.libraryToggle }
-    val navigator = LocalNavigator.currentOrThrow
+    val navigator = LocalNavigator.current
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     var dialog by remember { mutableStateOf<LibraryToggle.Dialog?>(null) }
@@ -159,19 +157,19 @@ fun rememberLibraryToggle(screen: Screen): LibraryToggleHandle {
                     duplicates = current.duplicates,
                     onDismissRequest = dismiss,
                     onConfirm = { scope.launch { dialog = toggle.add(current.manga) } },
-                    onOpenManga = { navigator.push(MangaScreen(it.id)) },
+                    onOpenManga = { navigator.push(MangaRoute(it.id)) },
                     onMigrate = { dialog = LibraryToggle.Dialog.Migrate(current.manga, it) },
                 )
-                is LibraryToggle.Dialog.Migrate -> screen.MigrateMangaDialog(
+                is LibraryToggle.Dialog.Migrate -> MigrateMangaDialog(
                     current = current.current,
                     target = current.target,
-                    onClickTitle = { navigator.push(MangaScreen(current.current.id)) },
+                    onClickTitle = { navigator.push(MangaRoute(current.current.id)) },
                     onDismissRequest = dismiss,
                 )
                 is LibraryToggle.Dialog.ChooseCategories -> ChangeCategoryDialog(
                     initialSelection = current.initialSelection,
                     onDismissRequest = dismiss,
-                    onEditCategories = { navigator.push(CategoryScreen()) },
+                    onEditCategories = { navigator.push(CategoryRoute) },
                     onConfirm = { include, _ -> toggle.setFavorite(current.manga, include) },
                 )
                 null -> Unit

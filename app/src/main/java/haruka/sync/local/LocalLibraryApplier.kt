@@ -464,7 +464,8 @@ private fun ChapterRecord.toChapter(dateFetch: Instant) = Chapter.create().copy(
     url = url,
     name = name,
     chapterNumber = chapterNumber,
-    scanlator = scanlator,
+    // Mihon's empty-string representation lets the user exclude unnamed scanlators.
+    scanlator = scanlator.orEmpty(),
     sourceOrder = sourceOrder,
     dateUpload = dateUploadMillis?.let(Instant::fromEpochMilliseconds),
     memo = memoJson.toJsonObject(),

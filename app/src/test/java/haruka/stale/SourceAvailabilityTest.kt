@@ -17,6 +17,7 @@ class SourceAvailabilityTest {
         contact = ExtensionStore.Contact(website = "https://example.org", discord = null),
         isLegacy = false,
         extensionListUrl = null,
+        iconUrl = null,
     )
 
     private fun loaded(pkgName: String, vararg sourceIds: Long, isObsolete: Boolean = false) = Extension.Loaded(

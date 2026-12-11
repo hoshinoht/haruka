@@ -26,19 +26,19 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
+import androidx.navigation3.runtime.NavKey
 import dev.icerock.moko.resources.StringResource
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.more.settings.Preference
 import eu.kanade.presentation.more.settings.widget.PrefsHorizontalPadding
 import eu.kanade.presentation.more.settings.widget.SwitchPreferenceWidget
-import eu.kanade.presentation.util.Screen
 import haruka.chapter.dedup.OfficialCatalog
 import haruka.chapter.dedup.ScanlatorNames
 import haruka.di.harukaGraph
 import haruka.i18n.HR
+import kotlinx.serialization.Serializable
+import mihon.core.navigation.LocalNavigator
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.components.material.TextButton
@@ -50,20 +50,21 @@ import tachiyomi.core.common.preference.Preference as StoredPreference
 /** Settings > Library entry that opens [DedupSettingsScreen]. */
 @Composable
 fun dedupSettingsPreference(): Preference.PreferenceItem.TextPreference {
-    val navigator = LocalNavigator.currentOrThrow
+    val navigator = LocalNavigator.current
     return Preference.PreferenceItem.TextPreference(
         title = stringResource(HR.strings.dedup_title),
         subtitle = stringResource(HR.strings.dedup_summary),
-        onClick = { navigator.push(DedupSettingsScreen()) },
+        onClick = { navigator.push(DedupSettingsScreen) },
     )
 }
 
 /** Global dedup switches, the order of the rules that pick a chapter's copy, and the scanlator ranking. */
-class DedupSettingsScreen : Screen() {
+@Serializable
+data object DedupSettingsScreen : NavKey {
 
     @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
+    fun Content() {
+        val navigator = LocalNavigator.current
         val context = LocalContext.current
         val settings = remember { context.harukaGraph.dedupSettings }
         val catalog = remember { context.harukaGraph.officialCatalogLoader.catalog }

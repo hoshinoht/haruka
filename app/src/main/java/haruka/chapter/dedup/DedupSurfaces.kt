@@ -92,12 +92,12 @@ class DedupSurfaces(
      * Continue reading from outside the manga screen: with duplicates grouped for [manga], the next logical chapter
      * at its preferred copy, as the manga screen's Start reading picks it; otherwise [upstream]'s choice.
      */
-    suspend fun nextUnread(manga: Manga, upstream: suspend () -> Chapter?): Chapter? {
+    suspend fun nextUnread(manga: Manga, downloadedOnly: Boolean, upstream: suspend () -> Chapter?): Chapter? {
         val config = config(manga)
         if (!config.groupChapters) return upstream()
         return withContext(Dispatchers.IO) {
             val chapters = getChaptersByMangaId.await(manga.id, applyScanlatorFilter = true)
-                .applyFilters(manga, downloadManager)
+                .applyFilters(manga, downloadedOnly, downloadManager)
             val downloaded = downloadManager.getDownloadedChapterIds(chapters, manga)
             val deduped = deduper.dedupe(chapters.map { it.toDedupChapter() }, config.options) { it.id in downloaded }
             val byId = chapters.associateBy { it.id }
@@ -145,8 +145,10 @@ interface DedupGraph {
 }
 
 /** The library's continue-reading button: see [DedupSurfaces.nextUnread]. */
-suspend fun nextUnreadForLibrary(context: Context, manga: Manga, upstream: suspend () -> Chapter?): Chapter? =
-    (context.appGraph as DedupGraph).dedupSurfaces.nextUnread(manga, upstream)
+suspend fun nextUnreadForLibrary(context: Context, manga: Manga, upstream: suspend () -> Chapter?): Chapter? {
+    val graph = context.appGraph
+    return (graph as DedupGraph).dedupSurfaces.nextUnread(manga, graph.basePreferences.downloadedOnly.get(), upstream)
+}
 
 /** [chapters] with each split winner's parts rearranged, within the slots they already hold, into part order. */
 internal fun inPartOrder(chapters: List<Chapter>, deduped: List<DedupedChapter>): List<Chapter> {

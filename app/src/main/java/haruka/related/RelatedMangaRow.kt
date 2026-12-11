@@ -10,17 +10,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
 import dev.zacsweers.metrox.viewmodel.assistedMetroViewModel
 import eu.kanade.presentation.browse.components.GlobalSearchCardRow
 import eu.kanade.presentation.more.settings.Preference
-import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.ui.manga.MangaScreen
 import haruka.di.harukaGraph
 import haruka.i18n.HR
 import haruka.library.rememberLibraryToggle
+import mihon.core.navigation.LocalNavigator
+import mihon.core.navigation.MangaRoute
 import tachiyomi.domain.manga.model.Manga
 import tachiyomi.presentation.core.components.material.padding
 import tachiyomi.presentation.core.i18n.stringResource
@@ -37,10 +35,9 @@ fun RelatedMangaRow(manga: Manga, source: Source) {
     val related by viewModel.related.collectAsStateWithLifecycle()
     if (related.isEmpty()) return
 
-    val navigator = LocalNavigator.currentOrThrow
-    // The manga screen's presentation layer has no Screen receiver; the screen on top is the one showing this row.
-    val libraryToggle = (navigator.lastItem as? Screen)?.let { rememberLibraryToggle(it) }
-    libraryToggle?.Dialogs?.invoke()
+    val navigator = LocalNavigator.current
+    val libraryToggle = rememberLibraryToggle()
+    libraryToggle.Dialogs()
 
     Column(modifier = Modifier.padding(top = MaterialTheme.padding.small)) {
         Text(
@@ -51,8 +48,8 @@ fun RelatedMangaRow(manga: Manga, source: Source) {
         GlobalSearchCardRow(
             titles = related,
             getManga = { viewModel.getManga(it) },
-            onClick = { navigator.push(MangaScreen(it.id, true)) },
-            onLongClick = { libraryToggle?.onLongClick?.invoke(it) },
+            onClick = { navigator.push(MangaRoute(it.id, true)) },
+            onLongClick = libraryToggle.onLongClick,
         )
     }
 }

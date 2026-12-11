@@ -159,6 +159,7 @@ class LocalLibraryApplierTest {
         // Updates lists chapters fetched strictly after the favorite time, so none of these show up there.
         restored.chapters.map { it.url } shouldContainExactly listOf("/new/1", "/new/2", "/new/3")
         restored.chapters.map { it.dateFetch }.toSet() shouldBe setOf(favoriteAt)
+        restored.chapters.first().scanlator shouldBe ""
         restored.chapters[1].read shouldBe true
         restored.chapters[2].lastPageRead shouldBe 7
         restored.categoryIds shouldContainExactly listOf(2L)

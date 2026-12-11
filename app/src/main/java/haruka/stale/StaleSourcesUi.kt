@@ -6,12 +6,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.components.AppBar
 import haruka.i18n.HR
 import kotlinx.coroutines.launch
-import mihon.feature.migration.config.MigrationConfigScreen
+import mihon.core.navigation.LocalNavigator
+import mihon.core.navigation.MigrationConfigRoute
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.SwapCalls
 import tachiyomi.i18n.MR
@@ -24,7 +23,7 @@ fun migrateUnavailableAction(
     hasUnavailable: Boolean,
     favoriteIds: suspend () -> List<Long>,
 ): AppBar.Action? {
-    val navigator = LocalNavigator.currentOrThrow
+    val navigator = LocalNavigator.current
     val scope = rememberCoroutineScope()
     if (!hasUnavailable) return null
     return AppBar.Action(
@@ -33,7 +32,7 @@ fun migrateUnavailableAction(
         onClick = {
             scope.launch {
                 val ids = favoriteIds()
-                if (ids.isNotEmpty()) navigator.push(MigrationConfigScreen(ids))
+                if (ids.isNotEmpty()) navigator.push(MigrationConfigRoute(ids.toList()))
             }
         },
     )

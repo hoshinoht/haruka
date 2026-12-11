@@ -16,21 +16,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import cafe.adriel.voyager.navigator.LocalNavigator
-import cafe.adriel.voyager.navigator.currentOrThrow
+import androidx.navigation3.runtime.NavKey
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.manga.components.BaseMangaListItem
 import eu.kanade.presentation.more.settings.widget.TextPreferenceWidget
-import eu.kanade.presentation.util.Screen
 import eu.kanade.tachiyomi.data.notification.Notifications
 import eu.kanade.tachiyomi.ui.main.MainActivity
-import eu.kanade.tachiyomi.ui.manga.MangaScreen
 import haruka.i18n.HR
 import haruka.selection.ListJumpActions
 import haruka.selection.SelectionToolbar
 import haruka.title.rememberDisplayTitle
-import mihon.feature.migration.config.MigrationConfigScreen
+import kotlinx.serialization.Serializable
+import mihon.core.navigation.LocalNavigator
+import mihon.core.navigation.MangaRoute
+import mihon.core.navigation.MigrationConfigRoute
 import mihon.icons.materialsymbols.MaterialSymbols
 import mihon.icons.materialsymbols.rounded.Error
 import tachiyomi.i18n.MR
@@ -45,11 +45,12 @@ import tachiyomi.presentation.core.screens.LoadingScreen
 import tachiyomi.presentation.core.util.selectedBackground
 
 /** Entries that failed in the last library update, grouped by error, with bulk migration. */
-class UpdateErrorsScreen : Screen() {
+@Serializable
+data object UpdateErrorsScreen : NavKey {
 
     @Composable
-    override fun Content() {
-        val navigator = LocalNavigator.currentOrThrow
+    fun Content() {
+        val navigator = LocalNavigator.current
         val viewModel = metroViewModel<UpdateErrorsViewModel>()
         val state by viewModel.state.collectAsStateWithLifecycle()
         val lazyListState = rememberLazyListState()
@@ -83,7 +84,7 @@ class UpdateErrorsScreen : Screen() {
                     onPrimary = {
                         val selection = state.selection
                         viewModel.clearSelection()
-                        navigator.push(MigrationConfigScreen(selection))
+                        navigator.push(MigrationConfigRoute(selection.toList()))
                     },
                 )
             },
@@ -119,11 +120,11 @@ class UpdateErrorsScreen : Screen() {
                                     if (state.selectionMode) {
                                         viewModel.toggleSelection(entry.manga)
                                     } else {
-                                        navigator.push(MangaScreen(entry.manga.id))
+                                        navigator.push(MangaRoute(entry.manga.id))
                                     }
                                 },
                                 onLongClick = { viewModel.selectRange(entry.manga) },
-                                onClickCover = { navigator.push(MangaScreen(entry.manga.id)) },
+                                onClickCover = { navigator.push(MangaRoute(entry.manga.id)) },
                                 modifier = haruka.motion.listItemMotion(this),
                             )
                         }
@@ -133,22 +134,20 @@ class UpdateErrorsScreen : Screen() {
         }
     }
 
-    companion object {
-        const val ACTION_SHOW = "haruka.updateerrors.SHOW"
+    const val ACTION_SHOW = "haruka.updateerrors.SHOW"
 
-        /** Opens this screen from the library update error notification and dismisses that notification. */
-        fun pendingActivity(context: Context): PendingIntent {
-            val intent = Intent(context, MainActivity::class.java)
-                .setAction(ACTION_SHOW)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                .putExtra("notificationId", Notifications.ID_LIBRARY_ERROR)
-            return PendingIntent.getActivity(
-                context,
-                0,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-        }
+    /** Opens this screen from the library update error notification and dismisses that notification. */
+    fun pendingActivity(context: Context): PendingIntent {
+        val intent = Intent(context, MainActivity::class.java)
+            .setAction(ACTION_SHOW)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .putExtra("notificationId", Notifications.ID_LIBRARY_ERROR)
+        return PendingIntent.getActivity(
+            context,
+            0,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
     }
 }
 
@@ -194,7 +193,7 @@ private fun UpdateErrorItem(
 /** More tab row, shown only while the last library update left failed entries. */
 @Composable
 fun UpdateErrorsMoreItem() {
-    val navigator = LocalNavigator.currentOrThrow
+    val navigator = LocalNavigator.current
     val viewModel = metroViewModel<UpdateErrorsViewModel>()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val count = state.ordered.size
@@ -203,6 +202,6 @@ fun UpdateErrorsMoreItem() {
         title = stringResource(HR.strings.label_update_errors),
         subtitle = pluralStringResource(HR.plurals.update_errors_entries, count, count),
         icon = MaterialSymbols.Rounded.Error,
-        onPreferenceClick = { navigator.push(UpdateErrorsScreen()) },
+        onPreferenceClick = { navigator.push(UpdateErrorsScreen) },
     )
 }

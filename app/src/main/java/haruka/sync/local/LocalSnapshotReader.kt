@@ -292,7 +292,8 @@ private fun Chapter.toChapterRecord(history: History?): ChapterRecord {
         url = url,
         name = name,
         chapterNumber = chapterNumber,
-        scanlator = scanlator,
+        // Preserve the sync format's null value for an unnamed scanlator.
+        scanlator = scanlator?.takeIf { it.isNotEmpty() },
         sourceOrder = sourceOrder,
         dateUploadMillis = dateUpload?.toEpochMilliseconds(),
         memoJson = memo.toJsonText(),
