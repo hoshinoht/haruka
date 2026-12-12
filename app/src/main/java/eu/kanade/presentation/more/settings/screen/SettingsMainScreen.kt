@@ -47,7 +47,6 @@ import mihon.icons.materialsymbols.rounded.Storage
 import mihon.icons.materialsymbols.rounded.Sync
 import mihon.presentation.core.util.isTabletUi
 import tachiyomi.i18n.MR
-import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 
 @Serializable
@@ -76,7 +75,9 @@ data object SettingsMainScreen : NavKey {
         val containerColor = if (twoPane) getPalerSurface() else MaterialTheme.colorScheme.surface
         val topBarState = rememberTopAppBarState()
 
-        Scaffold(
+        // FORK(fix) -->
+        haruka.settings.SettingsScaffold(
+            // FORK <--
             topBarScrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(topBarState),
             topBar = { scrollBehavior ->
                 AppBar(
@@ -101,6 +102,21 @@ data object SettingsMainScreen : NavKey {
             },
             containerColor = containerColor,
             content = { contentPadding ->
+                // FORK(fix) --> Compose the fixed list before measurement on phones.
+                if (!twoPane) {
+                    haruka.settings.SettingsList(contentPadding) {
+                        items.forEach { item ->
+                            TextPreferenceWidget(
+                                title = stringResource(item.titleRes),
+                                subtitle = item.formatSubtitle(),
+                                icon = item.icon,
+                                onPreferenceClick = { navigator.navigate(item.screen, twoPane) },
+                            )
+                        }
+                    }
+                    return@SettingsScaffold
+                }
+                // FORK <--
                 val state = rememberLazyListState()
                 val indexSelected = if (twoPane) {
                     val detail = navigator.routes.takeLastWhile { it != SettingsMainScreen }.firstOrNull()

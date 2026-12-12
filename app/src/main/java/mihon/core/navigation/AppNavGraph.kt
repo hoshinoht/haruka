@@ -142,7 +142,9 @@ fun EntryProviderScope<NavKey>.appEntries() {
         OnboardingScreen()
     }
     entry<SettingsMainScreen>(metadata = TwoPaneSettingsScene.listPane()) {
-        SettingsMainScreen.Content()
+        // FORK(fix) -->
+        haruka.settings.SettingsUnderlay { SettingsMainScreen.Content() }
+        // FORK <--
     }
     entry<StatsRoute> {
         StatsScreen()
@@ -206,7 +208,9 @@ fun EntryProviderScope<NavKey>.appEntries() {
     entry<SettingsReaderScreen> {
         SettingsReaderScreen.Content()
     }
-    entry<SettingsSecurityScreen> {
+    // FORK(fix) -->
+    entry<SettingsSecurityScreen>(metadata = haruka.settings.settingsOverlayMetadata()) {
+        // FORK <--
         SettingsSecurityScreen.Content()
     }
     entry<SettingsTrackingScreen> {

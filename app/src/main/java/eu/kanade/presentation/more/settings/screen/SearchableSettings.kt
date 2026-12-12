@@ -35,6 +35,9 @@ interface SearchableSettings : NavKey {
                 Unit
             }.takeIf { backVisibility },
             actions = { AppBarAction() },
+            // FORK(fix) -->
+            compact = this == SettingsSecurityScreen,
+            // FORK <--
             itemsProvider = { getPreferences() },
         )
     }

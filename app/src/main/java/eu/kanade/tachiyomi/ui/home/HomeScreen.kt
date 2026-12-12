@@ -210,6 +210,14 @@ fun HomeScreen() {
         )
     }
 
+    // FORK(fix) --> Back on a top-level tab returns to the library.
+    androidx.activity.compose.BackHandler(
+        enabled = !navigator.canPop && tabNavigator.current != TopLevelRoute.Library,
+    ) {
+        tabNavigator.replaceAll(TopLevelRoute.Library)
+    }
+    // FORK <--
+
     ResultEffect<TabEvent> {
         val route = when (it) {
             is TabEvent.Library -> {

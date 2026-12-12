@@ -264,6 +264,9 @@ class MainActivity : BaseActivity() {
             val navigator = rememberNavigator(HomeRoute)
             val twoPaneStrategy = rememberTwoPaneSettingsSceneStrategy<NavKey>()
             val overlaySheetSceneStrategy = rememberOverlaySheetSceneStrategy<NavKey>()
+            // FORK(fix) -->
+            val settingsOverlayStrategy = haruka.settings.rememberSettingsOverlayStrategy()
+            // FORK <--
             val resultEventBus = rememberResultEventBus()
             val resultEventBusNavEntryDecorator = rememberResultEventBusNavEntryDecorator<NavKey>(
                 resultEventBus = resultEventBus,
@@ -312,7 +315,13 @@ class MainActivity : BaseActivity() {
                         val slideDistance = rememberSlideDistance()
                         NavigatorDisplay(
                             navigator = navigator,
-                            sceneStrategies = listOf(twoPaneStrategy, overlaySheetSceneStrategy),
+                            // FORK(fix) --> Keep Settings composed underneath a phone detail page.
+                            sceneStrategies = listOf(
+                                twoPaneStrategy,
+                                overlaySheetSceneStrategy,
+                                settingsOverlayStrategy,
+                            ),
+                            // FORK <--
                             // FORK(motion) -->
                             transitionSpec = haruka.motion.sharedAxisXTransition(slideDistance, { true }) { forward ->
                                 materialSharedAxisX(forward = forward, slideDistance = slideDistance)

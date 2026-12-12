@@ -4,6 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application>
+        <!-- Match the pre-merge main navigator, which handled Back after the gesture completed. -->
+        <activity
+            android:name="eu.kanade.tachiyomi.ui.main.MainActivity"
+            android:enableOnBackInvokedCallback="false" />
+
         <!-- androidx.startup runs these at process start; libraries already declare the provider. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
