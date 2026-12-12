@@ -76,9 +76,15 @@ class HarukaPreferences(preferenceStore: PreferenceStore) {
     val libraryGroupBy: Preference<LibraryGroupBy> =
         preferenceStore.getEnum("haruka_library_group_by", LibraryGroupBy.NONE)
 
-    /** Motion across the app; pill swipe actions are part of [AnimationProfile.EXPRESSIVE]. */
-    val animationProfile: Preference<AnimationProfile> =
-        preferenceStore.getEnum("haruka_animation_profile", AnimationProfile.EXPRESSIVE)
+    /** Existing Expressive selections fall back to Mihon's motion, including restored preferences. */
+    val animationProfile: Preference<AnimationProfile> = preferenceStore.getObjectFromString(
+        key = "haruka_animation_profile",
+        defaultValue = AnimationProfile.STANDARD,
+        serializer = { it.name },
+        deserializer = {
+            if (it == AnimationProfile.REDUCED.name) AnimationProfile.REDUCED else AnimationProfile.STANDARD
+        },
+    )
 
     /** Named, ordered target-source lists for migration; synced like other fork settings. */
     val migrationSourcePresets: Preference<List<SourcePreset>> = preferenceStore.getObjectFromString(

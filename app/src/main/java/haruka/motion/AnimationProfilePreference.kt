@@ -45,12 +45,10 @@ private fun AnimationProfileButtons(title: String) {
     val selected by preference.collectAsState()
     val options = listOf(
         AnimationProfile.STANDARD to stringResource(HR.strings.animation_profile_standard),
-        AnimationProfile.EXPRESSIVE to stringResource(HR.strings.animation_profile_expressive),
         AnimationProfile.REDUCED to stringResource(HR.strings.animation_profile_reduced),
     )
     val summary = when (selected) {
-        AnimationProfile.STANDARD -> HR.strings.animation_profile_standard_summary
-        AnimationProfile.EXPRESSIVE -> HR.strings.animation_profile_expressive_summary
+        AnimationProfile.STANDARD, AnimationProfile.EXPRESSIVE -> HR.strings.animation_profile_standard_summary
         AnimationProfile.REDUCED -> HR.strings.animation_profile_reduced_summary
     }
     Column {
