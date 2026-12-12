@@ -3,6 +3,12 @@
 Haruka's own changes on top of Mihon. Upstream changes are in [CHANGELOG.md](../../CHANGELOG.md).
 Release notes for each GitHub release are taken from the matching `## [version]` section below.
 
+## [0.1.1]
+
+The reader settings sheet now sits against the bottom of the phone screen, even when its contents are limited to 75% of the screen height.
+
+If quick swipes accidentally zoom a long strip in the high quality renderer, open a chapter and enable **Reading mode → Disable double tap gestures** in the reader settings. This also turns off double-tap zoom. Pinch zoom remains available.
+
 ## [0.1.0]
 
 Haruka’s first stable release. Install over the beta to keep your library and settings.
