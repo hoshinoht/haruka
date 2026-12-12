@@ -43,6 +43,9 @@ fun TabbedDialog(
     modifier: Modifier = Modifier,
     tabOverflowMenuContent: (@Composable ColumnScope.(() -> Unit) -> Unit)? = null,
     pagerState: PagerState = rememberPagerState { tabTitles.size },
+    // FORK(fix) -->
+    contentModifier: Modifier = Modifier,
+    // FORK <--
     content: @Composable (Int) -> Unit,
 ) {
     AdaptiveSheet(
@@ -54,7 +57,9 @@ fun TabbedDialog(
         val scrollToTab = haruka.motion.pagerTabScroll()
         // FORK <--
 
-        Column {
+        // FORK(fix) --> Limit the content without shrinking the sheet's positioning area.
+        Column(modifier = contentModifier) {
+            // FORK <--
             Row {
                 PrimaryTabRow(
                     modifier = Modifier.weight(1f),

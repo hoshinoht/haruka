@@ -28,7 +28,7 @@ Update this file when adding a feature (new row), when an upstream PR overlappin
 | `library-add` | Series added without opening them load their details and chapters right away; long-press adds or removes an entry from global search results. | app `haruka.library` (fetch on add, library toggle) | 3 | none known | Keep. |
 | `panorama` | Wide covers can show in full instead of cropped. | app `haruka.cover` | 2 | none known | Keep. |
 | `build` | Haruka installs beside Mihon as `app.haruka`, follows Haruka releases in the updater and shows its Mihon base in Settings › About. | `gradle/build-logic` `haruka.gradle`; `app/src/haruka`; app `haruka.release`, `haruka.di`; `i18n-fork` | 10 | n/a (fork identity) | Permanent. |
-| `fix` | Fixes to Mihon kept in the fork: the fast scroller can be grabbed mid-fling, covers stop redrawing the failed-to-load placeholder per item, and the high quality renderer loads the open page first. | upstream files only | 7 | none known | Drop each block once upstream fixes the bug (check at every sync). Never send these upstream (hard rule 6). |
+| `fix` | The fast scroller can be grabbed mid-fling, covers stop redrawing the failed-to-load placeholder per item, the high quality renderer loads the open page first, and reader settings stay anchored to the bottom on phones. | upstream files only | 9 | none known | Drop each block once upstream fixes the bug (check at every sync). Never send these upstream (hard rule 6). |
 
 ## Decommissioned
 

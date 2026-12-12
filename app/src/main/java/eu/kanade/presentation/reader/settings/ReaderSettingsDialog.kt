@@ -34,7 +34,9 @@ fun ReaderSettingsDialog(
 
     BoxWithConstraints {
         TabbedDialog(
-            modifier = Modifier.heightIn(max = maxHeight * 0.75f),
+            // FORK(fix) -->
+            contentModifier = Modifier.heightIn(max = maxHeight * 0.75f),
+            // FORK <--
             onDismissRequest = {
                 onDismissRequest()
                 onShowMenus()
