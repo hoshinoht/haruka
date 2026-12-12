@@ -3,9 +3,9 @@
 Haruka's own changes on top of Mihon. Upstream changes are in [CHANGELOG.md](../../CHANGELOG.md).
 Release notes for each GitHub release are taken from the matching `## [version]` section below.
 
-## [0.1.0-beta.7]
+## [0.1.0]
 
-Unreleased.
+Haruka’s first stable release. Install over the beta to keep your library and settings.
 
 ### Chapters
 - A group's chip shows a download mark while collapsed when a copy or part it hides is downloaded, so downloaded chapters can be found without expanding every group.
@@ -20,10 +20,18 @@ Unreleased.
 - Settings › Data and storage › Chapter cache limit caps the space pages read online may take (No limit, 250 MB, 500 MB, 1 GB or 2 GB). Mihon keeps those pages for a day with no size limit; with a limit set, the oldest go first. Default: No limit.
 - Google Drive settings can scan the library for duplicate favorites. Review which copy to keep, then save a backup and merge pairs with matching chapter links. Matches across sources are listed for individual review.
 
+### Navigation
+- Back gestures in the main app navigate on release. Back from a top-level tab returns to Library.
+- On phones, Settings and Security and privacy use a simpler layout so the first transition frame can draw sooner.
+- Standard replaces Expressive as the default animation profile. Existing Expressive selections switch to Standard automatically. Reduced remains available.
+
+### Known issue
+- In long strip mode, the high quality renderer can occasionally zoom during a swipe. Try enabling “Disable double tap gestures” in the reader settings.
+
 ### Tooling
 - `scripts/haruka/perf/reader.sh` measures the reader on a device (long-strip scroll jank, time to first page with the high quality renderer); the baseline is in `docs/haruka/perf-reader-baseline.md`.
 
-### From Mihon (0.21.3, main at e588e04)
+### From Mihon (0.21.3, main at aa491cf)
 - The reader is drawn through Compose: its menus, page indicator and dialogs are Compose, reader settings live in a settings view model, and the viewer is created by the activity rather than the view model.
 - Pages read online are cached for a day instead of up to a size limit, and the page list for an hour, so a chapter reopened the same day shows at once.
 - Grayscale and inverted colours apply to pages only, not to the transition, loading and error pages.

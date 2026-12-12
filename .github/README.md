@@ -21,7 +21,7 @@
 > Haruka is not a replacement for Mihon and is not affiliated with it. If you want the app most people use, [get Mihon](https://mihon.app).
 
 > [!NOTE]
-> Beta. Haruka follows Mihon's development branch and is built and used by one person. Backups stay restorable by stock Mihon, and keiyoushi extensions work unchanged. Please report Haruka problems [here](https://github.com/hoshinoht/haruka/issues), not to the Mihon project.
+> Haruka follows Mihon's development branch and is built and used by one person. Backups stay restorable by stock Mihon, and keiyoushi extensions work unchanged. Please report Haruka problems [here](https://github.com/hoshinoht/haruka/issues), not to the Mihon project.
 
 ## Why Haruka
 
@@ -66,7 +66,7 @@ The name is 遥か, "far away": the long haul of a reading list that never ends.
 
 ### Look and feel
 - **Hoshino theme:** the default, in dark and light.
-- **Animations:** *Standard* is Mihon's motion; *Expressive* adds Material 3 Expressive springs, morphing loaders and pill swipe actions; *Reduced* keeps motion to short fades and follows the system setting.
+- **Animations:** *Standard* uses Mihon's motion by default. *Reduced* keeps motion to short fades and follows the system setting.
 - **Floating selection toolbar** on multi-select screens.
 
 The full list per release is in the [Haruka changelog](../docs/haruka/CHANGELOG.md). Everything else is Mihon: see [Mihon's site](https://mihon.app) and its [changelog](../CHANGELOG.md).

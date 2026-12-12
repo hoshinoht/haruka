@@ -8,7 +8,7 @@ Update this file when adding a feature (new row), when an upstream PR overlappin
 
 | Tag | Feature | Lives in | Hooks | Upstream status | Plan |
 |---|---|---|---|---|---|
-| `motion` | Animations setting: Standard keeps Mihon's motion, Expressive uses Material 3 Expressive springs, morphs and pill swipe actions, Reduced uses short fades. | `:haruka:motion`; app `haruka.motion`; `haruka.ui.swipe` (core and app) | 33 | Mihon moved adaptive phone sheets to Material 3 in `8faba29ac`. | Keep. Standard follows Mihon. Phone sheets use the upstream animation in every profile. |
+| `motion` | Standard keeps Mihon's motion. Reduced uses short fades. Former Expressive selections use Standard. | `:haruka:motion`; app `haruka.motion` | 33 | Mihon moved adaptive phone sheets to Material 3 in `8faba29ac`. | Keep. Standard follows Mihon. Phone sheets use the upstream animation in every profile. |
 | `hoshino` | Hoshino theme in dark and light, the default theme, with coral unread badges and a solid pink selected tab. | app `haruka.theme`, `haruka.library` (Hoshino cover title, unread dot); `app/src/haruka/res` | 10 | none known | Keep. |
 | `dedup` | Official-first chapter deduplication: one preferred copy per chapter on the manga screen, reader, downloads, read marking and library counts, with other copies under a "versions" chip. | `:haruka:core` `haruka.chapter.dedup`, `haruka.chapter.ui`; app `haruka.chapter`, `haruka.library` (chapter counts) | 33 | Mihon `e973d060d` closed #3764 and added exclusion of chapters without a scanlator. | Keep chapter grouping and use Mihon's exclusion control. |
 | `grouped-updates` | Updates can group chapters per entry and day, optionally as conversations, with the scanlator shown dimmer after the chapter name. | app `haruka.updates` | 4 | PR #3617 "Group chapters by entry in updates tab" (open, changes requested, 2026-10-06); PR #4162 "Show the scanlator of chapters in Updates" (open, 2026-10-21) | If #3617 merges, decommission the fork grouping and migrate its preference; keep the conversation view only if still wanted, on top of Mihon's grouping. If #4162 merges, use Mihon's scanlator line. |
@@ -50,3 +50,15 @@ Worked example: when 3ed83a8 arrived with the 0.21.3 sync, Mihon's backup valida
 ## Watch
 
 The daily `haruka-upstream-check` workflow and `scripts/haruka/upstream-drift.sh` catch API drift: strings, symbols and hook hosts the fork uses that upstream removed. Feature overlap is a human check. At each sync, review open `mihonapp/mihon` PRs touching these areas (Updates, chapter lists and scanlators, library and categories, migration, backup and sync) and update the Upstream status column.
+
+### Predictive back blank screen
+
+Deferred on 2026-12-11. A quick back swipe while **Security and privacy** opens can leave Settings invisible on Mihon `aa491cf63`. The [predictive-back decorator](https://github.com/mihonapp/mihon/commit/fc09f265be06679ed3189d27c0f41882fe4b8359) sees Settings still leaving from the forward transition, marks it as the page to dismiss, then leaves it at zero opacity after Settings becomes current again. Haruka’s main activity handles Back on gesture release in the meantime.
+
+Check for a fix during upstream sync. Before restoring the predictive preview, verify that rapid back swipes from both edges return to a visible Settings screen and that a canceled swipe leaves the current screen visible.
+
+### Settings first-frame latency
+
+Haruka’s phone Settings pages use a pinned toolbar above their content so the body can compose before measurement. Settings and Security and privacy compose their short lists eagerly. Tablet panes keep the upstream scaffold, and search highlights keep their lazy list and scroll-to-row behavior. The navigation animation specs retain their timing.
+
+The phone overlay for Security and privacy is inactive because it was exclusive to the retired Expressive profile.
