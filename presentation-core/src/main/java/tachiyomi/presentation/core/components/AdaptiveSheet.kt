@@ -99,7 +99,6 @@ fun AdaptiveSheet(
     } else {
         ModalBottomSheet(
             onDismissRequest = onDismissRequest,
-            modifier = modifier,
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             sheetMaxWidth = 460.dp,
             sheetGesturesEnabled = enableImplicitDismiss,
@@ -110,7 +109,9 @@ fun AdaptiveSheet(
                 shouldDismissOnClickOutside = enableImplicitDismiss,
             ),
         ) {
-            content()
+            Box(modifier = modifier) {
+                content()
+            }
         }
     }
 }

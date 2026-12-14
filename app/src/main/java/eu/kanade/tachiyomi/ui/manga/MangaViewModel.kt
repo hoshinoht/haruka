@@ -980,6 +980,16 @@ class MangaViewModel(
         }
     }
 
+    fun setChapterThumbnail(enabled: Boolean) {
+        val manga = successState?.manga ?: return
+        appScope.launch {
+            setMangaChapterFlags.awaitSetChapterThumbnail(
+                manga = manga,
+                flag = if (enabled) Manga.CHAPTER_THUMBNAIL_MASK else 0L,
+            )
+        }
+    }
+
     /**
      * Sets the sorting method and requests an UI update.
      * @param sort the sorting mode.
@@ -1169,6 +1179,11 @@ class MangaViewModel(
             /** The rows shown: one per logical chapter while grouping, else [processedChapters]. */
             val harukaRows by lazy { harukaGroupedList?.rows ?: processedChapters }
             // FORK <--
+
+            val chapterThumbnailRatio by lazy {
+                val ratios = chapters.mapNotNull { it.chapter.thumbnail?.aspectRatio }.sorted()
+                ratios.getOrNull(ratios.size / 2)?.coerceIn(0.5, 2.0)?.toFloat() ?: 1f
+            }
 
             val isAnySelected by lazy {
                 chapters.fastAny { it.selected }
